@@ -79,6 +79,15 @@ def test_prompt_keeps_masked_tokens():
     assert "A사 본문1" in build_prompt([item(1)])
 
 
+def test_prompt_p2_does_not_treat_dilution_as_automatically_negative():
+    # p1 read every 유상증자/CB as dilution = 부정; the 2025-26 backfill showed the opposite
+    prompt = build_prompt([item(1)])
+    assert PROMPT_VERSION == "p2"
+    assert "자동으로 부정" in prompt
+    for clue in ("배정 방식", "자금 용도", "발행 규모", "할인율"):
+        assert clue in prompt
+
+
 def test_batch_success_maps_by_rcept_no():
     clf, client = make([[good(2), good(1, sentiment="긍정")]])
     ok, failed = clf.classify_batch([item(1), item(2)])
