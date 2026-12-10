@@ -399,3 +399,5 @@
 {"kind": "run", "at": "2026-12-08T16:43:29.000018+09:00", "start": "20261207", "end": "20261207", "classified": 1998, "failed": 2, "remaining": 7358, "stopped_by_quota": false, "stopped_by_time": false}
 {"kind": "collect", "date": "20261208", "fetched": 202, "listed": 202, "candidates": 21, "new": 202}
 {"kind": "run", "at": "2026-12-09T15:33:34.322369+09:00", "start": "20261208", "end": "20261208", "classified": 1998, "failed": 2, "remaining": 5381, "stopped_by_quota": false, "stopped_by_time": false}
+{"kind": "collect", "date": "20261209", "fetched": 228, "listed": 228, "candidates": 35, "new": 228}
+{"kind": "run", "at": "2026-12-10T19:48:15.643280+09:00", "start": "20261209", "end": "20261209", "classified": 447, "failed": 93, "remaining": 4969, "stopped_by_quota": false, "stopped_by_time": true}
