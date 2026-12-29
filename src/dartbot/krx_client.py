@@ -13,6 +13,8 @@ log = logging.getLogger(__name__)
 
 REQUEST_RETRIES = 3
 REQUEST_TIMEOUT_SEC = 30
+# KRX answered 403 to a valid key on 2026-12-29 and accepted it hours later
+FORBIDDEN_BACKOFF_SEC = 30
 
 
 class KrxApiError(RuntimeError):
@@ -48,6 +50,10 @@ class KrxClient:
                     params=params,
                     timeout=REQUEST_TIMEOUT_SEC,
                 )
+                if resp.status_code == 403 and attempt < REQUEST_RETRIES:
+                    log.warning("KRX returned 403 (attempt %d), retrying", attempt)
+                    time.sleep(FORBIDDEN_BACKOFF_SEC * attempt)
+                    continue
                 if resp.status_code in (401, 403):
                     raise KrxApiError(
                         f"HTTP {resp.status_code} for {url}: 키가 거부됐습니다. "

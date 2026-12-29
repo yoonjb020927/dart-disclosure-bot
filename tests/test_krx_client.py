@@ -63,3 +63,19 @@ def test_missing_key_raises(monkeypatch):
     monkeypatch.delenv("KRX_API_KEY", raising=False)
     with pytest.raises(KrxApiError, match="KRX_API_KEY"):
         KrxClient()
+
+
+def test_403_is_retried_because_krx_rejects_valid_keys_now_and_then(monkeypatch):
+    slept = []
+    monkeypatch.setattr("dartbot.krx_client.time.sleep", slept.append)
+    s = Session([Resp({}, status_code=403), Resp({"OutBlock_1": [{"ISU_CD": "005930"}]})])
+    assert KrxClient(api_key="key", session=s).fetch("stk", "20261228") == [{"ISU_CD": "005930"}]
+    assert slept == [30]
+
+
+def test_lasting_403_raises_with_service_hint(monkeypatch):
+    monkeypatch.setattr("dartbot.krx_client.time.sleep", lambda s: None)
+    s = Session([Resp({}, status_code=403)] * 3)
+    with pytest.raises(KrxApiError, match="서비스 이용 신청"):
+        KrxClient(api_key="key", session=s).fetch("stk", "20261228")
+    assert len(s.calls) == 3
