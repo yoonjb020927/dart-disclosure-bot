@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:45:07.994668+09:00",
+ "generated_at": "2027-01-02T10:59:50.592586+09:00",
  "groups": [
   {
    "origin": "backfill",
@@ -636,9 +636,9 @@
   {
    "origin": "live",
    "classifier_version": "gemini-3.5-flash-lite+p2",
-   "n_classified": 915,
+   "n_classified": 928,
    "n_ok": 858,
-   "n_pending": 36,
+   "n_pending": 49,
    "n_no_price": 21,
    "by_sentiment": {
     "긍정": {
